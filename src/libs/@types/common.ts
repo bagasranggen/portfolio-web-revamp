@@ -1,6 +1,10 @@
 import React, { JSX } from 'react';
 import { LocaleProps } from '@/libs/@types/lang';
 
+export type BaseComponentProps<Ref, Props = unknown> = {
+    ref?: React.Ref<Ref>;
+} & Props;
+
 export type Component<Props> = {
     (props: Props): React.ReactElement | null;
 };

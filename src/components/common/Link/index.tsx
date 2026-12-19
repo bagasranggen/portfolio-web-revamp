@@ -1,9 +1,13 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { default as NextLink, LinkProps as NextLinkProps } from 'next/link';
 
-export type LinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof NextLinkProps> & NextLinkProps;
+import { BaseComponentProps } from '@/libs/@types';
 
-const Link = forwardRef<HTMLAnchorElement, LinkProps>(({ children, ...rest }, ref) => {
+export type LinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof NextLinkProps> &
+    NextLinkProps &
+    BaseComponentProps<HTMLAnchorElement>;
+
+const Link = ({ ref, children, ...rest }: LinkProps): React.ReactElement => {
     // const pathname = usePathname();
 
     // const hrefReplacer = (href: NextLinkProps['href']) => {
@@ -50,7 +54,6 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(({ children, ...rest }, re
             {children}
         </NextLink>
     );
-});
+};
 
 export default Link;
-Link.displayName = 'Link';
