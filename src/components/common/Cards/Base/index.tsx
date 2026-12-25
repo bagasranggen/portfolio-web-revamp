@@ -20,10 +20,7 @@ export type BaseProps = {
 };
 
 const Base = ({ wrapper, container, items = [] }: BaseProps): React.ReactElement | null => {
-    let ContainerElement:
-        | ExoticComponent<FragmentProps>
-        | RefComponent<ContainerProps, HTMLDivElement>
-        | ContainerProps['as'] = Fragment;
+    let ContainerElement: ExoticComponent<FragmentProps> | Component<ContainerProps> | ContainerProps['as'] = Fragment;
     let containerProps: any = {};
 
     if (container) {
