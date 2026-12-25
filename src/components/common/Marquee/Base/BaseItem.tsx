@@ -1,8 +1,9 @@
-import React, { forwardRef, PropsWithChildren } from 'react';
+import React, { PropsWithChildren } from 'react';
+import { BaseComponentProps } from '@/libs/@types';
 
-export type BaseItemProps = PropsWithChildren;
+export type BaseItemProps = PropsWithChildren & BaseComponentProps<HTMLDivElement>;
 
-const BaseItem = forwardRef<HTMLDivElement, BaseItemProps>(({ children }, ref) => {
+const BaseItem = ({ ref, children }: BaseItemProps): React.ReactElement => {
     return (
         <div
             ref={ref}
@@ -10,6 +11,6 @@ const BaseItem = forwardRef<HTMLDivElement, BaseItemProps>(({ children }, ref) =
             {children}
         </div>
     );
-});
+};
 
 export default BaseItem;

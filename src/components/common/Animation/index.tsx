@@ -4,7 +4,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useAnimationStateContext } from '@/store/context';
 
-import { AnimationBaseProps, AnimationSyncProps, ArrayStringProps, ClassnameProps } from '@/libs/@types';
+import {
+    AnimationBaseProps,
+    AnimationSyncProps,
+    ArrayStringProps,
+    ClassnameProps,
+    ElementTagsProps,
+} from '@/libs/@types';
 import { checkIsInViewport, joinArrayString } from '@/libs/utils';
 
 import { createScope, Scope } from 'animejs';
@@ -13,12 +19,21 @@ import { ANIMATION_ATTRIBUTE } from '@/components/common/Animation/handles';
 import { ANIMATION_DATA_HANDLES } from '@/components/common/Animation/handlesData';
 
 export type AnimationProps = {
+    as?: Extract<ElementTagsProps, 'section' | 'div'>;
     order?: number;
     trigger?: number;
     children: React.ReactElement;
 } & (AnimationBaseProps & ClassnameProps);
 
-const Animation = ({ type, order, trigger, children, className, ...props }: AnimationProps): React.ReactElement => {
+const Animation = ({
+    as: Wrapper,
+    type,
+    order,
+    trigger,
+    children,
+    className,
+    ...props
+}: AnimationProps): React.ReactElement => {
     const animationSync: AnimationSyncProps = (props as any)?.options?.sync;
     const animationOptions: any = 'options' in props ? props?.options : undefined;
 
@@ -42,7 +57,7 @@ const Animation = ({ type, order, trigger, children, className, ...props }: Anim
     const childrenClassName = (children?.props as any)?.className;
 
     let animationClass: ArrayStringProps = [];
-    if (childrenClassName) animationClass.push(childrenClassName);
+    if (childrenClassName && !Wrapper) animationClass.push(childrenClassName);
     if (className) animationClass.push(className);
     animationClass = joinArrayString(animationClass);
 
@@ -123,6 +138,8 @@ const Animation = ({ type, order, trigger, children, className, ...props }: Anim
             if (scope.current) scope.current.revert();
         };
     }, [type, trigger, order, sync]);
+
+    if (Wrapper) return <Wrapper {...elementProps}>{children}</Wrapper>;
 
     return React.cloneElement(children, elementProps);
 };

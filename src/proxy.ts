@@ -26,7 +26,8 @@ export function proxy(request: NextRequest) {
     }
 
     const pathnameArr = cleanArrayString(pathname.split('/'));
-    const pathnameLocale = isMultiLanguage && pathnameHasLocale ? pathnameArr?.[0] : LOCALES_DEFAULT;
+    let pathnameLocale: string = LOCALES_DEFAULT;
+    if (isMultiLanguage && pathnameHasLocale && pathnameArr?.[0]) pathnameLocale = '';
 
     const theme = request.cookies.get(THEMES_COOKIE_KEY)?.value || 'light';
 

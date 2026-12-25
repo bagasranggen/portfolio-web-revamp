@@ -16,45 +16,44 @@ const Text = ({ animation, title, description, children }: TextProps): React.Rea
 
     return (
         <Animation
+            as="section"
             type="banner-text"
+            className="container banner--text"
             options={animation}>
-            <Container
-                as="section"
-                className="banner--text">
-                <Columns className="justify-between">
-                    <Columns.Column lg={2}>
-                        <Animation
-                            order={1}
-                            className={animationClassInit}>
-                            <Heading
-                                as="h1"
-                                className="banner__title">
-                                {children}
-                            </Heading>
-                        </Animation>
-                    </Columns.Column>
+            <Columns className="justify-between">
+                <Columns.Column lg={2}>
+                    <Animation
+                        order={1}
+                        className={animationClassInit}>
+                        <Heading
+                            as="h1"
+                            className="banner__title">
+                            {children}
+                        </Heading>
+                    </Animation>
+                </Columns.Column>
 
-                    <Columns.Column lg={7}>
-                        <Animation
-                            order={2}
-                            className={animationClassInit}>
-                            <Heading
-                                as="h2"
-                                className="heading heading--title banner__heading">
-                                {title}
-                            </Heading>
-                        </Animation>
+                <Columns.Column lg={7}>
+                    <Animation
+                        order={2}
+                        className={animationClassInit}>
+                        <Heading
+                            as="h2"
+                            className="heading heading--title banner__heading">
+                            {title}
+                        </Heading>
+                    </Animation>
 
-                        {description && (
-                            <Animation
-                                order={3}
-                                className={animationClassInit}>
-                                <div className="banner__description">{description}</div>
-                            </Animation>
-                        )}
-                    </Columns.Column>
-                </Columns>
-            </Container>
+                    {description && (
+                        <Animation
+                            as="div"
+                            order={3}
+                            className={animationClassInit + ' banner__description'}>
+                            <>{description}</>
+                        </Animation>
+                    )}
+                </Columns.Column>
+            </Columns>
         </Animation>
     );
 };
