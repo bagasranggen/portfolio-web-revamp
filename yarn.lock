@@ -2279,14 +2279,14 @@ html-dom-parser@8.1.0:
     domhandler "6.0.1"
     htmlparser2 "12.0.0"
 
-html-react-parser@6.1.13:
-  version "6.1.13"
-  resolved "https://registry.yarnpkg.com/html-react-parser/-/html-react-parser-6.1.13.tgz#7af944746c1cad605a9fe93fe78cb8ef099dfb2c"
-  integrity sha512-xCqdCGNllwmftUSbWwFOQVnZPa0b1pWJdypK/xqoGdnIyQ0RCQ+7TI+MkY7fQle7WMeuQFXQeVJfwVRdzbgqmA==
+html-react-parser@6.1.14:
+  version "6.1.14"
+  resolved "https://registry.yarnpkg.com/html-react-parser/-/html-react-parser-6.1.14.tgz#f338b65a94e039c1daa62d96f12263962ca758e6"
+  integrity sha512-eJjfnkk/c/UWUH4umPAjUOE/luTnqR9rU4LhKQqfPEmLfZtp7twPGD5VUv6lUG79NH9Iigz8Qe/AQUtT9xjxWw==
   dependencies:
     domhandler "6.0.1"
     html-dom-parser "8.1.0"
-    react-property "2.0.2"
+    react-property "2.1.1"
     style-to-js "2.0.2"
 
 htmlparser2@12.0.0:
@@ -2750,10 +2750,10 @@ lru-cache@^5.1.1:
   dependencies:
     yallist "^3.0.2"
 
-lucide-react@1.95.0:
-  version "1.95.0"
-  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.95.0.tgz#330ade2b4dcc2158072526f4ee9f0591a51d17a8"
-  integrity sha512-fPg1dm4dSJH0dxfjPSm08KfAXWxOm4p/uUJABiN4usg3fYueVD7pMkp7ndtHigv84aKGSTQFnpdN41f8cP0Bfg==
+lucide-react@1.96.0:
+  version "1.96.0"
+  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.96.0.tgz#8cd01588090c192d6e20dd360fd2e6c5805b16f6"
+  integrity sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==
 
 magic-string@^1.1.0:
   version "1.5.1"
@@ -3069,10 +3069,10 @@ react-is@^16.13.1:
   resolved "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz"
   integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
 
-react-property@2.0.2:
-  version "2.0.2"
-  resolved "https://registry.npmjs.org/react-property/-/react-property-2.0.2.tgz"
-  integrity sha512-+PbtI3VuDV0l6CleQMsx2gtK0JZbZKbpdu5ynr+lbsuvtmgbNcS3VM0tuY2QjFNOcWxvXeHjDpy42RO+4U2rug==
+react-property@2.1.1:
+  version "2.1.1"
+  resolved "https://registry.yarnpkg.com/react-property/-/react-property-2.1.1.tgz#d8dce63860b7702e370522e58c85cdf1b197d0d7"
+  integrity sha512-6jKFM5DItIkDillqRUb9Re9sTrOtQ6Qx/lRwI6fY3oYvlhWr2jvzluHY4Kc7/KOeThHTIfZZ25XCmMrz8VgzmQ==
 
 react-remove-scroll-bar@^2.3.7:
   version "2.3.8"
