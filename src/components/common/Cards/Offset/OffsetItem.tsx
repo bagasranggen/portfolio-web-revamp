@@ -6,7 +6,7 @@ import { useMeasure } from 'react-use';
 
 import Columns from '@/components/common/Columns';
 import Icon from '@/components/common/Icon';
-import Heading from '@/components/common/Heading';
+import Heading, { BaseProps } from '@/components/common/Heading';
 import Container from '@/components/common/Container';
 import Button, { BaseAnchorProps } from '@/components/common/Button';
 import OffsetItemMedia, { OffsetItemMediaProps } from '@/components/common/Cards/Offset/OffsetItemMedia';
@@ -17,11 +17,19 @@ import OffsetItemDescription, {
 export type OffsetItemProps = {
     cardTallestHeight?: number;
     count?: string;
+    title?: BaseProps['children'];
     description?: OffsetItemDescriptionProps[];
     link?: BaseAnchorProps;
 } & Pick<OffsetItemMediaProps, 'media'>;
 
-const OffsetItem = ({ link, description, count, cardTallestHeight, media }: OffsetItemProps): React.ReactElement => {
+const OffsetItem = ({
+    link,
+    title,
+    description,
+    count,
+    cardTallestHeight,
+    media,
+}: OffsetItemProps): React.ReactElement => {
     const cardItemRef = useRef(null);
     const [containerRef, { width: containerWidth, height: containerHeight }] = useMeasure();
 
@@ -86,7 +94,7 @@ const OffsetItem = ({ link, description, count, cardTallestHeight, media }: Offs
                             </div>
                         </div>
 
-                        <Heading className="heading heading--title card__heading">Sooka Bakedgoods</Heading>
+                        {title && <Heading className="heading heading--title card__heading">{title}</Heading>}
 
                         {description && description.length > 0 && (
                             <div className="mt-3 md:mt-5">

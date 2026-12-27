@@ -1,6 +1,6 @@
 import React, { ExoticComponent, Fragment, FragmentProps } from 'react';
 
-import { Component, ElementTagsProps, RefComponent } from '@/libs/@types';
+import { Component, ElementTagsProps } from '@/libs/@types';
 
 import Container, { ContainerProps } from '@/components/common/Container';
 
