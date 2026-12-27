@@ -1,4 +1,4 @@
-import { createPicsumImage } from '@/libs/factory';
+import { createPicsumImage } from '@/libs/factory/createPicsumImage';
 
 import parse from 'html-react-parser';
 

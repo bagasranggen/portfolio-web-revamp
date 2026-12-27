@@ -1,12 +1,22 @@
+import { ImageProps } from 'next/image';
+
 export type CreatePicsumImageProps = {
     id?: number;
     width?: number;
     height?: number;
     hasRetina?: boolean;
     media?: number;
+    sizes?: string;
 };
 
-export const createPicsumImage = ({ id = 237, width, height, hasRetina, media }: CreatePicsumImageProps) => {
+export const createPicsumImage = ({
+    id = 237,
+    width = 800,
+    height = 600,
+    hasRetina,
+    media,
+    sizes,
+}: CreatePicsumImageProps): Pick<ImageProps, 'src' | 'width' | 'height' | 'alt'> => {
     let dimension = { width, height };
     if (hasRetina && width && height) dimension = { width: width * 2, height: height * 2 };
 
@@ -15,9 +25,10 @@ export const createPicsumImage = ({ id = 237, width, height, hasRetina, media }:
 
     return {
         src: `https://picsum.photos/id/${id}/${width}/${height}`,
-        srcRetina,
+        // srcRetina,
         alt: `${width}x${height}`,
-        media,
+        // media,
+        // sizes,
         ...dimension,
     };
 };

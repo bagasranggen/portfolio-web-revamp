@@ -26,6 +26,24 @@ const meta = preview.meta({
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Default = meta.story({
     args: {
+        className: 'picture-class',
+        imageClassName: 'image-class',
         items: BASE_PICTURE_ITEM,
+        onClick: () => {
+            const target: any = document.querySelector('.image-class');
+
+            if (!target) return;
+
+            console.table({
+                currentSrc: target.currentSrc,
+                expectedSourceSize: target.getBoundingClientRect().width * window.devicePixelRatio,
+                viewportWidth: window.innerWidth,
+                dpr: window.devicePixelRatio,
+                sizes: target.sizes,
+                renderedWidth: target.getBoundingClientRect().width,
+                naturalWidth: target.naturalWidth,
+                devicePixelRatio: window.devicePixelRatio,
+            });
+        },
     },
 });
