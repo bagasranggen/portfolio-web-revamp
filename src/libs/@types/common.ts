@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import React, { ExoticComponent, FragmentProps, JSX } from 'react';
 import { LocaleProps } from '@/libs/@types/lang';
 
 export type BaseComponentProps<Ref, Props = unknown> = {
@@ -16,6 +16,8 @@ export type ClassNameProps = Pick<React.HTMLAttributes<HTMLElement>, 'className'
 export type ArrayStringProps = string | string[];
 
 export type ElementTagsProps = keyof JSX.IntrinsicElements;
+
+export type FragmentTagsProps = ExoticComponent<FragmentProps>;
 
 export type BreakpointsProps = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
