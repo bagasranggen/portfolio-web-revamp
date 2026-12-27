@@ -11,7 +11,7 @@ export type Component<Props> = {
 
 export type RefComponent<Props, Element> = React.ForwardRefExoticComponent<Props & React.RefAttributes<Element>>;
 
-export type ClassnameProps = Pick<React.HTMLAttributes<HTMLElement>, 'className'>;
+export type ClassNameProps = Pick<React.HTMLAttributes<HTMLElement>, 'className'>;
 
 export type ArrayStringProps = string | string[];
 

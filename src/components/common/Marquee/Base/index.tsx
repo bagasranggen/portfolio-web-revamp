@@ -2,7 +2,7 @@
 
 import React, { PropsWithChildren, Ref } from 'react';
 
-import { ArrayStringProps, ClassnameProps } from '@/libs/@types';
+import { ArrayStringProps, ClassNameProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 import { createArrayFromNumber } from '@/libs/factory';
 
@@ -11,7 +11,7 @@ import { useWindowSize, useMeasure } from 'react-use';
 import Animation from '@/components/common/Animation';
 import BaseItem from '@/components/common/Marquee/Base/BaseItem';
 
-export type BaseProps = PropsWithChildren & ClassnameProps;
+export type BaseProps = PropsWithChildren & ClassNameProps;
 
 const Base = ({ className, children }: BaseProps): React.ReactElement => {
     const { width: windowWidth } = useWindowSize();

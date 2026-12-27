@@ -2,7 +2,7 @@
 
 import React, { Ref } from 'react';
 
-import { ArrayStringProps, ClassnameProps } from '@/libs/@types';
+import { ArrayStringProps, ClassNameProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 
 import { useMeasure } from 'react-use';
@@ -10,7 +10,7 @@ import { useMeasure } from 'react-use';
 import Base, { BaseProps } from '@/components/common/Heading';
 
 export type FluidProps = {
-    wrapperClassName?: ClassnameProps['className'];
+    wrapperClassName?: ClassNameProps['className'];
 } & BaseProps;
 
 const Fluid = ({ children, className, wrapperClassName, ...props }: FluidProps): React.ReactElement => {
