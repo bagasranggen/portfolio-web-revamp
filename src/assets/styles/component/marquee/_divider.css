@@ -1,0 +1,36 @@
+@import './_divider.css';
+
+@layer components {
+    .marquee.marquee--divider {
+        /*@apply overflow-hidden;*/
+
+        /*.marquee__wrapper {*/
+        /*    @apply flex;*/
+        /*}*/
+
+        /*& &__wrapper {*/
+        /*    @apply flex;*/
+        /*}*/
+
+        .marquee__item {
+            @apply flex items-center;
+            /*@apply whitespace-nowrap;*/
+            @apply uppercase font-extralight tracking-[3rem];
+            @apply text-[10rem] lg:text-[14rem];
+            @apply leading-12 lg:leading-16;
+
+            &&:not(:last-child) {
+                @apply me-5;
+            }
+
+            &&:after {
+                @apply aspect-square;
+                @apply w-[3.5rem] lg:w-[4.5rem];
+                @apply border border-3 rounded-full;
+
+                content: '';
+                margin-left: --spacing(2);
+            }
+        }
+    }
+}
