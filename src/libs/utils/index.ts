@@ -10,3 +10,4 @@ export * from './getLocales';
 export * from './getRandomNumber';
 export * from './getEnvFeature';
 export * from './joinArrayString';
+export * from './splitFakerParagraphs';
