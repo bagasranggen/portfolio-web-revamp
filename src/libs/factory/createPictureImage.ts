@@ -7,7 +7,7 @@ import { joinArrayString } from '@/libs/utils/joinArrayString';
 import { BaseItemProps } from '@/components/common/Picture';
 
 export type CreatePictureImageProps = {
-    item: Pick<ImageProps, 'src' | 'width' | 'height' | 'alt'>;
+    item: Pick<ImageProps, 'src' | 'width' | 'height' | 'alt'> & Pick<BaseItemProps, 'type'>;
     srcSet?: (Pick<ImageProps, 'src' | 'width' | 'height' | 'alt'> | undefined)[];
     media?: number;
 } & Pick<BaseItemProps, 'sizes' | 'loading'>;
@@ -35,6 +35,7 @@ export const createPictureImage = ({ item, srcSet, media, sizes, loading }: Crea
             loading: props?.loading,
             sizes: props?.sizes,
             alt: props?.alt,
+            type: item?.type,
         };
     }
 

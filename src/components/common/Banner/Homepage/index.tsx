@@ -1,5 +1,7 @@
 import React, { PropsWithChildren } from 'react';
 
+import { joinArrayString } from '@/libs/utils';
+
 import Container from '@/components/common/Container';
 import Heading, { BaseProps as HeadingBaseProps } from '@/components/common/Heading';
 import Columns from '@/components/common/Columns';
@@ -18,7 +20,7 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
     return (
         <Animation
             as="section"
-            className="banner-homepage"
+            className="banner banner--homepage"
             type="banner-homepage">
             <Container className="pt-5 pb-10">
                 <Columns
@@ -29,7 +31,7 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                         offset={{ lg: 1 }}>
                         <Animation order={1}>
                             <Picture
-                                className="banner-homepage__media"
+                                className="banner__media"
                                 items={media}
                             />
                         </Animation>
@@ -43,7 +45,7 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                             <Animation
                                 as="div"
                                 order={4}
-                                className={animationClassInit + ' ' + 'banner-homepage__description mb-8'}>
+                                className={joinArrayString(['banner__description mb-8', animationClassInit])}>
                                 <>{description}</>
                             </Animation>
                         )}
@@ -56,20 +58,19 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                         className={animationClassInit}>
                         <Heading
                             as="h2"
-                            className="banner-homepage__label">
+                            className="banner__label">
                             {label}
                         </Heading>
                     </Animation>
                 )}
 
-                <Animation
-                    order={2}
-                    className={animationClassInit}>
-                    <Heading
+                <Animation order={2}>
+                    <Heading.Fluid
                         as="h1"
-                        className="banner-homepage__heading">
+                        wrapperClassName={animationClassInit}
+                        className="banner__heading">
                         {children}
-                    </Heading>
+                    </Heading.Fluid>
                 </Animation>
             </Container>
         </Animation>

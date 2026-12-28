@@ -1,0 +1,34 @@
+@layer components {
+    .banner.banner--homepage {
+        @apply flex items-end lg:items-center min-h-screen lg:h-screen bg-porto-primary;
+
+        .banner__description:not([style]),
+        .banner__heading span[data-char]:not([style*='opacity']),
+        .banner__label span[data-char]:not([style*='opacity']) {
+            @apply opacity-0;
+        }
+
+        .banner__media:not([style]) {
+            clip-path: inset(0% 75% 0% 25%);
+        }
+
+        .banner__media {
+            @apply block lg:mb-16;
+        }
+
+        .banner__heading {
+            @apply -mx-0.5 lg:-mx-1 font-[200] tracking-[1.4rem];
+            @apply text-[8rem] lg:text-[15.5rem];
+            @apply leading-[8.5rem] lg:leading-[14.5rem];
+        }
+
+        .banner__label {
+            @apply max-lg:mt-6;
+            @apply uppercase text-md tracking-[.75rem] lg:tracking-[1.5rem] font-medium;
+        }
+
+        .banner__description {
+            @apply mb-8;
+        }
+    }
+}
