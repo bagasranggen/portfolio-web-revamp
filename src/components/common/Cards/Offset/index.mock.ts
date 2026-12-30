@@ -2,6 +2,7 @@ import { createArrayFromNumber } from '@/libs/factory/createArrayFromNumber';
 import { createPicsumImage } from '@/libs/factory/createPicsumImage';
 import { createPictureImage } from '@/libs/factory/createPictureImage';
 import { getRandomNumber } from '@/libs/utils/getRandomNumber';
+import { splitFakerParagraphs } from '@/libs/utils/splitFakerParagraphs';
 
 import parse from 'html-react-parser';
 import { faker } from '@faker-js/faker';
@@ -13,13 +14,7 @@ export const CARDS_OFFSET: OffsetProps['items'] = createArrayFromNumber(3).map((
     const description: OffsetItemDescriptionProps[] = [
         {
             title: 'Description',
-            children: parse(
-                `${faker.lorem
-                    .paragraphs(getRandomNumber(1, 3))
-                    .split('\n')
-                    .map((item) => `<p>${item}</p>`)
-                    .join('\n')}`
-            ),
+            children: parse(splitFakerParagraphs(faker.lorem.paragraphs(getRandomNumber(1, 3)))),
         },
     ];
     if (i % 2 === 0) {
