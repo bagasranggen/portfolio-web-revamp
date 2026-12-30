@@ -1,19 +1,25 @@
-'use client';
+// 'use client';
 
 import React from 'react';
 
+import { PageIndexProps } from '@/libs/@types';
 import { LIST_CAREER, TEXT_BANNER } from '@/libs/mock';
 
 import Banner from '@/components/common/Banner';
 import Container from '@/components/common/Container';
 import Columns from '@/components/common/Columns';
 import Animation from '@/components/common/Animation';
-import AboutProfile from '@/components/pages/AboutIndex/AboutProfile';
+import AboutProfile, { AboutProfileProps } from '@/components/pages/AboutIndex/AboutProfile';
 import AboutCareer from '@/components/pages/AboutIndex/AboutCareer';
 
-export type AboutIndexProps = {};
+export type AboutIndexProps = PageIndexProps<
+    'aboutIndex',
+    {
+        profile: AboutProfileProps;
+    }
+>;
 
-const AboutIndex = ({}: AboutIndexProps): React.ReactElement => {
+const AboutIndex = ({ entries }: AboutIndexProps): React.ReactElement => {
     return (
         <>
             <Banner.Text
@@ -24,24 +30,26 @@ const AboutIndex = ({}: AboutIndexProps): React.ReactElement => {
                 About
             </Banner.Text>
 
-            <Animation
-                type="fade-in"
-                options={{
-                    sync: {
-                        target: 'banner-text',
-                        opacityDelayOffset: 1000,
-                    },
-                }}>
-                <Container as="section">
-                    <Columns className="justify-center">
-                        <Columns.Column
-                            lg={10}
-                            xxl={8}>
-                            <AboutProfile />
-                        </Columns.Column>
-                    </Columns>
-                </Container>
-            </Animation>
+            {entries?.profile && (
+                <Animation
+                    type="fade-in"
+                    options={{
+                        sync: {
+                            target: 'banner-text',
+                            opacityDelayOffset: 1000,
+                        },
+                    }}>
+                    <Container as="section">
+                        <Columns className="justify-center">
+                            <Columns.Column
+                                lg={10}
+                                xxl={8}>
+                                <AboutProfile {...entries.profile} />
+                            </Columns.Column>
+                        </Columns>
+                    </Container>
+                </Animation>
+            )}
 
             <Container
                 as="section"

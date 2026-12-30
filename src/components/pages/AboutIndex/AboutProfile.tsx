@@ -1,52 +1,62 @@
 import React from 'react';
 
 import { LIST_SOCIAL } from '@/libs/mock';
-import { createPicsumImage } from '@/libs/factory';
+import { joinArrayString } from '@/libs/utils';
 
-import Heading from '@/components/common/Heading';
+import Heading, { BaseProps as BaseHeadingProps } from '@/components/common/Heading';
 import Columns from '@/components/common/Columns';
-import Picture from '@/components/common/Picture';
-import List from '@/components/common/List';
+import Picture, { BaseProps as BasePictureProps } from '@/components/common/Picture';
+import List, { SocialProps } from '@/components/common/List';
 
-export type AboutProfileProps = {};
+export type AboutProfileProps = {
+    heading?: BaseHeadingProps['children'];
+    media?: BasePictureProps['items'];
+    title?: BaseHeadingProps['children'];
+    description?: React.ReactNode;
+    social?: SocialProps['items'];
+};
 
-const AboutProfile = ({}: AboutProfileProps): React.ReactElement => {
+const AboutProfile = ({ heading, media, title, description, social }: AboutProfileProps): React.ReactElement => {
     return (
         <>
-            <Heading
-                variant="title"
-                className="mb-3">
-                Profile
-            </Heading>
+            {heading && (
+                <Heading
+                    variant="title"
+                    className="mb-3">
+                    {heading}
+                </Heading>
+            )}
 
             <Columns
                 className="justify-between items-center"
-                gutterY={3}>
+                gutterY={3}
+                gutterX={{
+                    lg: 10,
+                }}>
                 <Columns.Column
                     md={5}
-                    lg="auto">
-                    <Picture
-                        className="block lg:max-w-[30rem] xl:max-w-[38rem]"
-                        items={[
-                            createPicsumImage({ id: 88, width: 500, height: 667, media: 576 }),
-                            createPicsumImage({ id: 88, width: 600, height: 450 }),
-                        ]}
-                    />
+                    // lg="auto"
+                    lg={6}>
+                    {media && media.length > 0 && (
+                        <Picture
+                            // className="block lg:max-w-30 xl:max-w-38"
+                            items={media}
+                        />
+                    )}
                 </Columns.Column>
 
                 <Columns.Column md={6}>
-                    <Heading variant="title">Bagas Ranggen</Heading>
+                    {title && <Heading variant="title">{title}</Heading>}
 
-                    <p className="mt-3">
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur delectus eius enim facilis
-                        fugiat ipsam iure laudantium maiores minima nesciunt obcaecati optio praesentium, provident quae
-                        qui quod ullam veniam vitae.
-                    </p>
+                    {description && <div className={joinArrayString([title ? 'mt-3' : undefined])}>{description}</div>}
 
-                    <List.Social
-                        className="mt-3 text-sm font-medium tracking-[.5rem]"
-                        items={LIST_SOCIAL}
-                    />
+                    {social && social.length > 0 && (
+                        <List.Social
+                            className="mt-3 text-sm font-medium tracking-[.5rem]"
+                            // items={LIST_SOCIAL}
+                            items={social}
+                        />
+                    )}
                 </Columns.Column>
             </Columns>
         </>
