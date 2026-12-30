@@ -1,8 +1,15 @@
+import { getRandomNumber } from '@/libs/utils/getRandomNumber';
+import { splitFakerParagraphs } from '@/libs/utils/splitFakerParagraphs';
 import { createPicsumImage } from '@/libs/factory/createPicsumImage';
 import { createPictureImage } from '@/libs/factory/createPictureImage';
+import { createArrayFromNumber } from '@/libs/factory/createArrayFromNumber';
 
-import { AboutProfileProps } from '@/components/pages/AboutIndex/AboutProfile';
+import parse from 'html-react-parser';
+import { faker } from '@faker-js/faker';
+
 import { SocialProps } from '@/components/common/List';
+import { AboutProfileProps } from '@/components/pages/AboutIndex/AboutProfile';
+import { AboutCareerProps } from '@/components/pages/AboutIndex/AboutCareer';
 
 export const ABOUT_PROFILE_MEDIA: AboutProfileProps['media'] = [
     createPictureImage({
@@ -34,3 +41,16 @@ export const ABOUT_PROFILE_SOCIAL: SocialProps['items'] = [
         children: 'Instagram',
     },
 ];
+
+export const ABOUT_CAREER: AboutCareerProps['items'] = createArrayFromNumber(5).map((_, i) => {
+    return {
+        link: {
+            href: faker.internet.url(),
+            target: '_blank',
+        },
+        number: '0' + (i + 1),
+        title: faker.book.title(),
+        year: '2021 - Present',
+        description: parse(splitFakerParagraphs(faker.lorem.paragraphs(getRandomNumber(3, 8)))),
+    };
+});

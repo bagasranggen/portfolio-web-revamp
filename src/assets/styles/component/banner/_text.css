@@ -1,6 +1,7 @@
 @layer components {
     .banner.banner--text {
         @apply lg:min-h-60 xl:min-h-70 pt-header;
+        @apply pb-6 md:pb-10;
 
         [data-animation-order='1'] span[data-char]:not([style*='opacity']),
         [data-animation-order='2'] span[data-char]:not([style*='opacity']),

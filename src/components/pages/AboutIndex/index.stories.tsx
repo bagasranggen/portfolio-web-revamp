@@ -1,7 +1,7 @@
 import preview from '@storybook/preview';
 
 import { StoryArgs } from '@/libs/@types';
-import { splitFakerParagraphs } from '@/libs/utils';
+import { getRandomNumber, splitFakerParagraphs } from '@/libs/utils';
 
 import { fn } from 'storybook/test';
 import parse from 'html-react-parser';
@@ -10,8 +10,8 @@ import { faker } from '@faker-js/faker';
 import Base from './index';
 import AboutProfile from './AboutProfile';
 import Container from '@/components/common/Container';
-import { createPicsumImage, createPictureImage } from '@/libs/factory';
-import { ABOUT_PROFILE_MEDIA, ABOUT_PROFILE_SOCIAL } from '@/components/pages/AboutIndex/index.mock';
+import AboutCareer from '@/components/pages/AboutIndex/AboutCareer';
+import { ABOUT_CAREER, ABOUT_PROFILE_MEDIA, ABOUT_PROFILE_SOCIAL } from '@/components/pages/AboutIndex/index.mock';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta = preview.meta({
@@ -35,6 +35,11 @@ const meta = preview.meta({
 export const Default = meta.type<StoryArgs<typeof Base>>().story({
     args: {
         entries: {
+            banner: {
+                title: faker.lorem.sentence(getRandomNumber(3, 5)),
+                description: parse(splitFakerParagraphs(faker.lorem.paragraphs(getRandomNumber(2, 4)))),
+                children: faker.book.title(),
+            },
             profile: {
                 heading: 'Profile',
                 media: ABOUT_PROFILE_MEDIA,
@@ -42,6 +47,7 @@ export const Default = meta.type<StoryArgs<typeof Base>>().story({
                 description: parse(splitFakerParagraphs(faker.lorem.paragraphs(3))),
                 social: ABOUT_PROFILE_SOCIAL,
             },
+            careers: ABOUT_CAREER,
         },
     },
     render: (args) => <Base {...args} />,
@@ -58,6 +64,17 @@ export const Profile = meta.type<StoryArgs<typeof AboutProfile>>().story({
     render: (args) => (
         <Container>
             <AboutProfile {...args} />
+        </Container>
+    ),
+});
+
+export const Career = meta.type<StoryArgs<typeof AboutCareer>>().story({
+    args: {
+        items: ABOUT_CAREER,
+    },
+    render: (args) => (
+        <Container>
+            <AboutCareer {...args} />
         </Container>
     ),
 });

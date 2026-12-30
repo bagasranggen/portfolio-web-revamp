@@ -1,7 +1,8 @@
 @layer base {
     body {
         @apply antialiased bg-porto-light text-porto-dark;
-        @apply font-[murecho];
+
+        font-family: var(--font-murecho);
     }
 
     p:not(:last-child) {
