@@ -30,7 +30,7 @@ const Fluid = ({ children, className, wrapperClassName, ...props }: FluidProps):
     const wrapperClass = joinArrayString([
         'opacity-100 transition-opacity',
         !scale ? 'opacity-0!' : undefined,
-        className,
+        wrapperClassName,
     ]);
 
     return (

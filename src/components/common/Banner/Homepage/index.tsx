@@ -16,6 +16,7 @@ export type HomepageProps = PropsWithChildren<{
 
 const Homepage = ({ media, description, label, children }: HomepageProps): React.ReactElement => {
     const animationClassInit = 'animation--init';
+    const hasMedia = !!(media && media.length);
 
     return (
         <Animation
@@ -27,18 +28,20 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                     className="items-end"
                     gutterY={3}>
                     <Columns.Column
-                        lg={6}
+                        lg={hasMedia ? 6 : 4}
                         offset={{ lg: 1 }}>
-                        <Animation order={1}>
-                            <Picture
-                                className="banner__media"
-                                items={media}
-                            />
-                        </Animation>
+                        {hasMedia && (
+                            <Animation order={1}>
+                                <Picture
+                                    className="banner__media"
+                                    items={media}
+                                />
+                            </Animation>
+                        )}
                     </Columns.Column>
 
                     <Columns.Column
-                        lg={4}
+                        lg={hasMedia ? 4 : 6}
                         offset={{ lg: 1 }}
                         className="max-lg:hidden">
                         {description && (
@@ -64,13 +67,14 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                     </Animation>
                 )}
 
-                <Animation order={2}>
-                    <Heading.Fluid
+                <Animation
+                    order={2}
+                    className={animationClassInit}>
+                    <Heading
                         as="h1"
-                        wrapperClassName={animationClassInit}
                         className="banner__heading">
                         {children}
-                    </Heading.Fluid>
+                    </Heading>
                 </Animation>
             </Container>
         </Animation>

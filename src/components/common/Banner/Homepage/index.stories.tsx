@@ -37,3 +37,12 @@ export const Default = meta.story({
         children: 'Bagas Ranggen',
     },
 });
+
+export const WithoutMedia = meta.story({
+    args: {
+        // media: BANNER_HOMEPAGE_MEDIA,
+        description: parse(splitFakerParagraphs(faker.lorem.paragraphs(3))),
+        label: 'Frontend Developer',
+        children: 'Bagas Ranggen',
+    },
+});
