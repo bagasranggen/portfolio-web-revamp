@@ -1,40 +1,42 @@
-.btn {
-    @apply inline-block;
+@layer components {
+    .btn {
+        @apply inline-block;
 
-    &:not(.btn--block) {
-        @variant hover {
-            @apply md:transition-colors;
-            @apply md:text-porto-d-primary;
-        }
-    }
-
-    &.btn--dark {
-        @apply lg:transition-colors lg:hover:text-porto-d-primary;
-    }
-
-    &.btn--block {
-        @apply border border-porto-dark uppercase font-medium tracking-[.45rem];
-        @apply transition-colors;
-
-        &.btn--sm {
-            @apply px-2 py-0.5 text-sm;
-        }
-
-        &.btn--md {
-            @apply px-3.5 py-1 text-md;
-        }
-
-        &.btn--light {
+        &:not(.btn--block) {
             @variant hover {
-                @apply bg-porto-dark text-porto-light;
+                @apply md:transition-colors;
+                @apply md:text-porto-d-primary;
             }
         }
 
         &.btn--dark {
-            @apply bg-porto-dark text-porto-light;
+            @apply lg:transition-colors lg:hover:text-porto-d-primary;
+        }
 
-            @variant hover {
-                @apply bg-porto-light text-porto-dark;
+        &.btn--block {
+            @apply border border-porto-dark uppercase font-medium tracking-[.45rem];
+            @apply transition-colors;
+
+            &.btn--sm {
+                @apply px-2 py-0.5 text-sm;
+            }
+
+            &.btn--md {
+                @apply px-3.5 py-1 text-md;
+            }
+
+            &.btn--light {
+                @variant hover {
+                    @apply bg-porto-dark text-porto-light;
+                }
+            }
+
+            &.btn--dark {
+                @apply bg-porto-dark text-porto-light;
+
+                @variant hover {
+                    @apply bg-porto-light text-porto-dark;
+                }
             }
         }
     }

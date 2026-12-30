@@ -1,6 +1,6 @@
 @layer components {
     .banner.banner--homepage {
-        @apply flex items-end lg:items-center min-h-screen lg:h-screen bg-porto-primary;
+        @apply flex items-end xl:items-center min-h-screen bg-porto-primary;
 
         .banner__description:not([style]),
         .banner__heading span[data-char]:not([style*='opacity']),
@@ -17,14 +17,19 @@
         }
 
         .banner__heading {
-            @apply -mx-0.5 lg:-mx-1 font-[200] tracking-[1.4rem];
-            @apply text-[8rem] lg:text-[15.5rem];
-            @apply leading-[8.5rem] lg:leading-[14.5rem];
+            @apply -mx-0.5 lg:-mx-1;
+            @apply font-extralight;
+            @apply tracking-[0.85rem] sm:tracking-[1.4rem];
+            @apply text-[clamp(7.5rem,10.7vw,15.5rem)];
+            @apply leading-[clamp(7.5rem,13vw,14.5rem)];
         }
 
         .banner__label {
             @apply max-lg:mt-6;
-            @apply uppercase text-md tracking-[.75rem] lg:tracking-[1.5rem] font-medium;
+            @apply uppercase;
+            @apply font-semibold sm:font-medium;
+            @apply text-[1.2rem] sm:text-md;
+            @apply tracking-[.5rem] sm:tracking-[.75rem] lg:tracking-[1.5rem];
         }
 
         .banner__description {
