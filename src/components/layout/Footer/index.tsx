@@ -2,6 +2,8 @@
 
 import React from 'react';
 
+import { joinArrayString } from '@/libs/utils';
+
 import { useHistoryStateContext } from '@/store/context';
 
 import Container from '@/components/common/Container';
@@ -17,24 +19,34 @@ const Footer = ({ social = [] }: FooterProps): React.ReactElement => {
     const year = new Date().getFullYear();
     const { routeLength } = useHistoryStateContext();
 
+    const hasSocial = social && social.length > 0;
+
+    const copyrightClass = joinArrayString(['text-center', hasSocial && 'mt-2', !hasSocial && 'pt-8']);
+
     return (
         <Animation
             type="fade-in"
             trigger={routeLength}>
             <footer className="footer">
-                <Container className="footer__container">
-                    <List.Social
-                        as="ul"
-                        className="list-inline-spacing-2 footer__list"
-                        items={social}
-                    />
-                </Container>
+                {social && social.length > 0 && (
+                    <Container className="footer__container">
+                        <List.Social
+                            as="ul"
+                            className="list-inline-spacing-2 footer__list"
+                            items={social}
+                        />
+                    </Container>
+                )}
 
-                <Container className="mt-2 text-center">
+                <Container className={copyrightClass}>
                     <p className="footer__copyright">&copy; {year} | Bagas Ranggen</p>
                 </Container>
 
-                <Marquee className="mt-4">Get In Contact</Marquee>
+                <Marquee
+                    type="divider"
+                    className="mt-4">
+                    Get In Contact
+                </Marquee>
             </footer>
         </Animation>
     );

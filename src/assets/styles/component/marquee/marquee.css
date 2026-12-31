@@ -1,0 +1,15 @@
+@import './_divider.css';
+
+@layer components {
+    .marquee {
+        @apply overflow-hidden;
+
+        .marquee__wrapper {
+            @apply flex;
+        }
+
+        .marquee__item {
+            @apply whitespace-nowrap;
+        }
+    }
+}

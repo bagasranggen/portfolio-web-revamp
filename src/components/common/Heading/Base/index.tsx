@@ -1,6 +1,6 @@
 import React, { PropsWithChildren } from 'react';
 
-import { ArrayStringProps, BaseComponentProps, ElementTagsProps } from '@/libs/@types';
+import { BaseComponentProps, ElementTagsProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 
 export type BaseProps = {
@@ -9,11 +9,11 @@ export type BaseProps = {
 } & (React.HTMLAttributes<HTMLHeadingElement> & PropsWithChildren & BaseComponentProps<HTMLHeadingElement>);
 
 const Base = ({ ref, as: Heading = 'h2', className, variant, children, ...props }: BaseProps): React.ReactElement => {
-    let headingClass: ArrayStringProps = [];
-    if (variant) headingClass.push('heading');
-    if (variant === 'title') headingClass.push('heading--title');
-    if (className) headingClass.push(className);
-    headingClass = joinArrayString(headingClass);
+    const headingClass = joinArrayString([
+        variant && 'heading',
+        variant === 'title' ? 'heading--title' : undefined,
+        className,
+    ]);
 
     let headingProps = props;
     if (headingClass) headingProps = Object.assign(headingProps, { className: headingClass });

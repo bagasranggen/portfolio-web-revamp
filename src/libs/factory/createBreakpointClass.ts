@@ -1,4 +1,4 @@
-import { ArrayStringProps, BreakpointsProps, ClassnameProps } from '@/libs/@types';
+import { ArrayStringProps, BreakpointsProps, ClassNameProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 
 export const BREAKPOINT_HANDLE: Partial<Record<BreakpointsProps, string>> = {
@@ -8,7 +8,7 @@ export const BREAKPOINT_HANDLE: Partial<Record<BreakpointsProps, string>> = {
 export type CreateBreakpointClassProps = {
     breakpoint?: BreakpointsProps;
     value: string | number;
-} & Required<ClassnameProps>;
+} & Required<ClassNameProps>;
 
 export const createBreakpointClass = ({ breakpoint, className, value }: CreateBreakpointClassProps) => {
     let breakpointHandle: string | undefined = undefined;

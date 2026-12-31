@@ -1,5 +1,7 @@
 import React, { PropsWithChildren } from 'react';
 
+import { joinArrayString } from '@/libs/utils';
+
 import Container from '@/components/common/Container';
 import Heading, { BaseProps as HeadingBaseProps } from '@/components/common/Heading';
 import Columns from '@/components/common/Columns';
@@ -14,36 +16,39 @@ export type HomepageProps = PropsWithChildren<{
 
 const Homepage = ({ media, description, label, children }: HomepageProps): React.ReactElement => {
     const animationClassInit = 'animation--init';
+    const hasMedia = !!(media && media.length);
 
     return (
         <Animation
             as="section"
-            className="banner-homepage"
+            className="banner banner--homepage"
             type="banner-homepage">
             <Container className="pt-5 pb-10">
                 <Columns
                     className="items-end"
                     gutterY={3}>
                     <Columns.Column
-                        lg={6}
+                        lg={hasMedia ? 6 : 4}
                         offset={{ lg: 1 }}>
-                        <Animation order={1}>
-                            <Picture
-                                className="banner-homepage__media"
-                                items={media}
-                            />
-                        </Animation>
+                        {hasMedia && (
+                            <Animation order={1}>
+                                <Picture
+                                    className="banner__media"
+                                    items={media}
+                                />
+                            </Animation>
+                        )}
                     </Columns.Column>
 
                     <Columns.Column
-                        lg={4}
+                        lg={hasMedia ? 4 : 6}
                         offset={{ lg: 1 }}
                         className="max-lg:hidden">
                         {description && (
                             <Animation
                                 as="div"
                                 order={4}
-                                className={animationClassInit + ' ' + 'banner-homepage__description mb-8'}>
+                                className={joinArrayString(['banner__description mb-8', animationClassInit])}>
                                 <>{description}</>
                             </Animation>
                         )}
@@ -56,7 +61,7 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                         className={animationClassInit}>
                         <Heading
                             as="h2"
-                            className="banner-homepage__label">
+                            className="banner__label">
                             {label}
                         </Heading>
                     </Animation>
@@ -67,7 +72,7 @@ const Homepage = ({ media, description, label, children }: HomepageProps): React
                     className={animationClassInit}>
                     <Heading
                         as="h1"
-                        className="banner-homepage__heading">
+                        className="banner__heading">
                         {children}
                     </Heading>
                 </Animation>

@@ -1,7 +1,7 @@
 import React from 'react';
 
-import Base from '@/components/common/Cards/Base';
 import Columns, { ColumnProps } from '@/components/common/Columns';
+import Base from '@/components/common/Cards/Base';
 import BlockItem, { BlockItemProps } from '@/components/common/Cards/Block/BlockItem';
 
 export type BlockProps = {

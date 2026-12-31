@@ -14,7 +14,7 @@ export const BannerHomepage = ({ target, id }: BannerHomepageProps) => {
     const label = getAnimationElementOrder({ target, order: 3 });
     const description = getAnimationElementOrder({ target, order: 4 });
 
-    if (!heading || !media) return;
+    if (!heading) return;
 
     const { chars } = splitText(heading, { chars: true });
 
@@ -35,10 +35,12 @@ export const BannerHomepage = ({ target, id }: BannerHomepageProps) => {
         defaults: { ease: 'inOut(3)', duration: 450 },
     });
 
-    tl.add(media, {
-        keyframes: [{ clipPath: 'inset(0% 75% 0% 25%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }],
-        duration: 1200,
-    });
+    if (media) {
+        tl.add(media, {
+            keyframes: [{ clipPath: 'inset(0% 75% 0% 25%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }],
+            duration: 1200,
+        });
+    }
 
     tl.add([chars, charsLabel], fadeAnimation({ opacityDelay: stagger(20, { from: 'random' }) }), '<<+=200');
 

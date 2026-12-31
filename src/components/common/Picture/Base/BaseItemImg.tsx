@@ -1,34 +1,25 @@
 import React from 'react';
-import { getImageProps } from 'next/image';
-
-import { ArrayStringProps } from '@/libs/@types';
-import { joinArrayString } from '@/libs/utils';
 
 import { BaseItemProps } from '@/components/common/Picture/Base';
 
-const BaseItemImg = ({ className: classNameProps, ...item }: BaseItemProps): React.ReactElement => {
-    let imageClass: ArrayStringProps = [];
-    if (classNameProps) imageClass.push(classNameProps);
-    imageClass = joinArrayString(imageClass);
-
-    const {
-        props: { src, srcSet, width, height, alt, className, loading },
-    } = getImageProps({
-        src: item?.src,
-        className: imageClass,
-        width: item?.width,
-        height: item?.height,
-        loading: item?.loading,
-        alt: item?.alt,
-    });
-
+const BaseItemImg = ({
+    className,
+    src,
+    srcSet,
+    width,
+    height,
+    loading,
+    sizes,
+    alt,
+}: BaseItemProps): React.ReactElement => {
     const imgProps: React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement> = {
         src,
         srcSet,
         width,
         height,
         loading,
-        ...(className ? { className } : {}),
+        sizes,
+        className,
     };
 
     return (

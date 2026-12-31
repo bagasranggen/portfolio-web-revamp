@@ -7,5 +7,7 @@ export * from './cn';
 export * from './getAnimationElementOrder';
 export * from './getElementDimension';
 export * from './getLocales';
+export * from './getRandomNumber';
 export * from './getEnvFeature';
 export * from './joinArrayString';
+export * from './splitFakerParagraphs';

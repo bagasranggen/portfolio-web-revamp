@@ -1,9 +1,9 @@
 import React, { PropsWithChildren } from 'react';
 
+import { joinArrayString } from '@/libs/utils';
+
 import Inline, { InlineProps } from '@/components/common/List/Inline';
 import Link, { LinkProps } from '@/components/common/Link';
-import { ArrayStringProps } from '@/libs/@types';
-import { joinArrayString } from '@/libs/utils';
 
 export type SocialItemProps = PropsWithChildren<{
     link?: LinkProps;
@@ -27,9 +27,7 @@ const Social = ({ items: itemsProps, className, ...props }: SocialProps): React.
         });
     }
 
-    let listClass: ArrayStringProps = ['list--social'];
-    if (className) listClass.push(className);
-    listClass = joinArrayString(listClass);
+    const listClass = joinArrayString(['list--social', className]);
 
     return (
         <Inline

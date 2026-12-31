@@ -1,12 +1,12 @@
 import React, { PropsWithChildren, useState } from 'react';
 
-import { ArrayStringProps, ClassnameProps } from '@/libs/@types';
+import { ArrayStringProps, ClassNameProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 
 import List, { InlineProps } from '@/components/common/List';
 import Button from '@/components/common/Button';
 
-export type NavigationSlideListProps = PropsWithChildren & Pick<InlineProps, 'items'> & ClassnameProps;
+export type NavigationSlideListProps = PropsWithChildren & Pick<InlineProps, 'items'> & ClassNameProps;
 
 const NavigationSlideList = ({
     children,

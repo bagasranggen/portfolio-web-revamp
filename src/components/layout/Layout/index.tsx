@@ -2,7 +2,7 @@ import React, { PropsWithChildren } from 'react';
 
 import '@/assets/styles/globals.css';
 
-import { ClassnameProps, LocaleProps, ThemesProps } from '@/libs/@types';
+import { ClassNameProps, LocaleProps, ThemesProps } from '@/libs/@types';
 
 import Navigation, { NavigationProps } from '@/components/layout/Navigation';
 import Footer, { FooterProps } from '@/components/layout/Footer';
@@ -12,7 +12,7 @@ export type LayoutProps = {
     theme?: ThemesProps;
     navigation?: NavigationProps;
     footer?: FooterProps;
-} & (PropsWithChildren & ClassnameProps);
+} & (PropsWithChildren & ClassNameProps);
 
 const Layout = ({ lang, theme, className, navigation, footer, children }: LayoutProps): React.ReactElement => {
     return (

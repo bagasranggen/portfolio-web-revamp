@@ -1,42 +1,34 @@
 import React from 'react';
-import { ImageProps } from 'next/image';
 
-import { ArrayStringProps, BaseComponentProps } from '@/libs/@types';
-import { joinArrayString } from '@/libs/utils';
+import { BaseComponentProps, ClassNameProps } from '@/libs/@types';
 
 import BaseItemImg from '@/components/common/Picture/Base/BaseItemImg';
 import BaseItemSource from '@/components/common/Picture/Base/BaseItemSource';
 
 export type BaseItemProps = {
-    media?: number;
-    srcRetina?: string;
+    media?: string;
     type?: string;
-} & ImageProps;
+} & React.ImgHTMLAttributes<HTMLImageElement>;
 
 export type BaseProps = {
     items?: BaseItemProps[];
+    imageClassName?: ClassNameProps['className'];
 } & (React.HTMLAttributes<HTMLPictureElement> & BaseComponentProps<HTMLPictureElement>);
 
-const Base = ({ ref, items = [], className, ...props }: BaseProps): React.ReactElement | null => {
-    let pictureClass: ArrayStringProps = [];
-    if (className) pictureClass.push(className);
-    pictureClass = joinArrayString(pictureClass);
-
-    let pictureProps = props;
-    if (pictureClass) pictureProps = Object.assign(pictureProps, { className: pictureClass });
-
+const Base = ({ ref, items = [], imageClassName, ...props }: BaseProps): React.ReactElement | null => {
     if (!items || items.length === 0) return null;
 
     return (
         <picture
             ref={ref}
-            {...pictureProps}>
-            {items.map((item, i) => {
+            {...props}>
+            {items.map((item, i, arr) => {
                 const Image = items.length - 1 === i ? BaseItemImg : BaseItemSource;
                 const { alt, title, ...restItem } = item as any;
 
                 let props = { ...restItem, alt };
                 if (!alt && title) props = { ...props, alt: title };
+                if (imageClassName && i === arr.length - 1) props = Object.assign(props, { className: imageClassName });
 
                 return (
                     // eslint-disable-next-line jsx-a11y/alt-text

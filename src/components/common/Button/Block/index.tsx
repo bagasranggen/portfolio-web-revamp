@@ -1,9 +1,8 @@
 import React from 'react';
 
-import { ArrayStringProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 
-import Base, { BaseProps } from '@/components/common/Button';
+import Base, { BaseProps } from '@/components/common/Button/Base';
 
 export type BlockProps = {
     variant?: 'block';
@@ -17,12 +16,12 @@ const Block = ({
     className,
     ...props
 }: BlockProps): React.ReactElement => {
-    let buttonClass: ArrayStringProps = [];
-    if (variant === 'block') buttonClass.push('btn--block');
-    if (size === 'sm') buttonClass.push('btn--sm');
-    if (size === 'md') buttonClass.push('btn--md');
-    if (className) buttonClass.push(className);
-    buttonClass = joinArrayString(buttonClass);
+    const buttonClass = joinArrayString([
+        'btn--block',
+        size === 'sm' ? 'btn--sm' : undefined,
+        size === 'md' ? 'btn--md' : undefined,
+        className,
+    ]);
 
     return (
         <Base

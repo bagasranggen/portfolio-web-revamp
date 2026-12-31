@@ -1,3 +1,3 @@
-import { cleanArrayString } from '@/libs/utils/cleanArrayString';
+import { cleanArrayString, CleanArrayStringProps } from '@/libs/utils/cleanArrayString';
 
-export const joinArrayString = (arr: string[], join: string = ' ') => cleanArrayString(arr).join(join);
+export const joinArrayString = (arr: CleanArrayStringProps, join: string = ' ') => cleanArrayString(arr).join(join);

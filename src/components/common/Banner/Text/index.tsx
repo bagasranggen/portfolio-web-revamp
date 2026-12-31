@@ -18,7 +18,7 @@ const Text = ({ animation, title, description, children }: TextProps): React.Rea
         <Animation
             as="section"
             type="banner-text"
-            className="container banner--text"
+            className="container banner banner--text"
             options={animation}>
             <Columns className="justify-between">
                 <Columns.Column lg={2}>

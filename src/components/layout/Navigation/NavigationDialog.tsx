@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { ArrayStringProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 import { useCheckSamePath } from '@/libs/hook';
 
@@ -83,9 +82,10 @@ const NavigationDialog = ({
                                 <div className="py-5">
                                     <List
                                         items={items.map((item: NavigationDialogItemProps, i: number) => {
-                                            let liClass: ArrayStringProps = ['text-[3rem] tracking-[.45rem]'];
-                                            if (i !== 0) liClass.push('mt-3');
-                                            liClass = joinArrayString(liClass);
+                                            const liClass = joinArrayString([
+                                                'text-[3rem] tracking-[.45rem]',
+                                                i !== 0 && 'mt-3',
+                                            ]);
 
                                             return {
                                                 className: liClass,

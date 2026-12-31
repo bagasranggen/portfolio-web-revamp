@@ -2,15 +2,15 @@
 
 import React, { Ref } from 'react';
 
-import { ArrayStringProps, ClassnameProps } from '@/libs/@types';
+import { ClassNameProps } from '@/libs/@types';
 import { joinArrayString } from '@/libs/utils';
 
 import { useMeasure } from 'react-use';
 
-import Base, { BaseProps } from '@/components/common/Heading';
+import Base, { BaseProps } from '@/components/common/Heading/Base';
 
 export type FluidProps = {
-    wrapperClassName?: ClassnameProps['className'];
+    wrapperClassName?: ClassNameProps['className'];
 } & BaseProps;
 
 const Fluid = ({ children, className, wrapperClassName, ...props }: FluidProps): React.ReactElement => {
@@ -25,14 +25,13 @@ const Fluid = ({ children, className, wrapperClassName, ...props }: FluidProps):
         ...(scaleHeightDiff ? { '--scale-height-diff': `${scaleHeightDiff}px` } : {}),
     } as React.CSSProperties;
 
-    let headingClass: ArrayStringProps = ['heading heading--fluid'];
-    if (className) headingClass.push(className);
-    headingClass = joinArrayString(headingClass);
+    const headingClass = joinArrayString(['heading heading--fluid', className]);
 
-    let wrapperClass: ArrayStringProps = ['opacity-100 transition-opacity'];
-    if (!scale) wrapperClass.push('opacity-0!');
-    if (wrapperClassName) wrapperClass.push(wrapperClassName);
-    wrapperClass = joinArrayString(wrapperClass);
+    const wrapperClass = joinArrayString([
+        'opacity-100 transition-opacity',
+        !scale ? 'opacity-0!' : undefined,
+        wrapperClassName,
+    ]);
 
     return (
         <div

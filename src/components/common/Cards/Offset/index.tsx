@@ -26,6 +26,7 @@ const Offset = ({ wrapper, items: itemsProps }: OffsetProps): React.ReactElement
                 children: (
                     <OffsetItem
                         cardTallestHeight={tallestCard > 0 ? tallestCard : undefined}
+                        title={item?.title}
                         description={item.description}
                         count={item.count}
                         media={item.media}

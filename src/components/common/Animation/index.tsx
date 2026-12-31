@@ -8,7 +8,7 @@ import {
     AnimationBaseProps,
     AnimationSyncProps,
     ArrayStringProps,
-    ClassnameProps,
+    ClassNameProps,
     ElementTagsProps,
 } from '@/libs/@types';
 import { checkIsInViewport, joinArrayString } from '@/libs/utils';
@@ -23,7 +23,7 @@ export type AnimationProps = {
     order?: number;
     trigger?: number;
     children: React.ReactElement;
-} & (AnimationBaseProps & ClassnameProps);
+} & (AnimationBaseProps & ClassNameProps);
 
 const Animation = ({
     as: Wrapper,
