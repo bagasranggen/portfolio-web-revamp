@@ -11,7 +11,7 @@ export type HomepageIndexProps = PageIndexProps<
     'homepageIndex',
     {
         banner?: HomepageProps;
-        portfolio?: OffsetProps['items'];
+        portfolios?: OffsetProps['items'];
     }
 >;
 
@@ -20,14 +20,14 @@ const HomepageIndex = ({ entries }: HomepageIndexProps): React.ReactElement => {
         <>
             {entries?.banner && <Banner.Homepage {...entries.banner} />}
 
-            {entries?.portfolio && entries.portfolio.length > 0 && (
+            {entries?.portfolios && entries.portfolios.length > 0 && (
                 <section className="relative z-10 bg-porto-light py-15">
                     <Cards.Offset
                         // wrapper={{
                         //     as: 'section',
                         //     className: 'relative z-10 bg-porto-light py-15',
                         // }}
-                        items={entries.portfolio}
+                        items={entries.portfolios}
                     />
 
                     <Container className="mt-18 text-center">

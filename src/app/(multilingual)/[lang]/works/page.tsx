@@ -1,5 +1,8 @@
 import WorksIndex from '@/components/pages/WorksIndex';
+import { WorksData } from '@/components/pages/WorksIndex/data';
 
-export default function Page() {
-    return <WorksIndex entries={{}} />;
+export default async function Page() {
+    const {entries} = await WorksData({})
+
+    return <WorksIndex entries={entries} />;
 }
