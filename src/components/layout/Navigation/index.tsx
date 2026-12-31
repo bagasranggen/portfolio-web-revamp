@@ -19,7 +19,7 @@ import NavigationDialog, {
 } from '@/components/layout/Navigation/NavigationDialog';
 
 export type NavigationProps = {
-    button: Record<'open' | 'close', BaseProps['children'] | TextSplitProps['text']>;
+    button?: Record<'open' | 'close', BaseProps['children'] | TextSplitProps['text']>;
     activeLocale?: LocaleProps;
     locales?: LocaleProps[];
     themes?: ThemesProps[];

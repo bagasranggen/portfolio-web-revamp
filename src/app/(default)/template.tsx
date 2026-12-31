@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { PropsWithChildren } from 'react';
 
 import { ProgressProvider } from '@bprogress/next/app';
 
-export default function Template({ children }: { children: React.ReactNode }) {
+export default function Template({ children }: PropsWithChildren) {
     return (
         <ProgressProvider
             height="2px"

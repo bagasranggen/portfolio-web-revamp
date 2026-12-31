@@ -1,10 +1,10 @@
-import { LOCALES, LOCALES_DEFAULT } from '@/libs/mock';
+import { LOCALES, LOCALES_DEFAULT } from '@/libs/constants';
 
 import { cleanArrayString } from './cleanArrayString';
 import { getEnvFeature } from './getEnvFeature';
 import { LocaleProps } from '@/libs/@types';
 
-export const getLocales = (pathname: string) => {
+export const getLocales = (pathname: string = '') => {
     const { isMultiLanguage } = getEnvFeature();
 
     const pathnameHasLocale = LOCALES.some((item) => pathname.startsWith(`/${item}/`) || pathname === `/${item}`);

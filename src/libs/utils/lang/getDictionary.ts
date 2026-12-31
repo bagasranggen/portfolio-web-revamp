@@ -1,6 +1,6 @@
 import { Locale } from '@/libs/@types';
 import { dictionaries } from '@/libs/dictionaries';
-import { LOCALES_HANDLES } from '@/libs/mock';
+import { LOCALES_HANDLES } from '@/libs/constants';
 
 export const getDictionary = async (locale: Locale | string) => {
     let data = dictionaries[LOCALES_HANDLES.EN]();

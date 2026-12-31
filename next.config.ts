@@ -16,14 +16,14 @@ const nextConfig: NextConfig = {
         remotePatterns: REMOTE_HOSTNAMES.map((item: string) => ({ hostname: item })),
     },
     async rewrites() {
-        const paths = [];
+        const paths: any[] = [];
 
-        if (!IS_MULTI_LANGUAGE) {
-            paths.push({
-                source: '/:path*',
-                destination: '/en/:path*',
-            });
-        }
+        // if (!IS_MULTI_LANGUAGE) {
+        //     paths.push({
+        //         source: '/:path*',
+        //         destination: '/en/:path*',
+        //     });
+        // }
 
         return [...paths];
     },

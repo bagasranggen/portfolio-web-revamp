@@ -24,7 +24,7 @@ const Layout = ({ lang, theme, className, navigation, footer, children }: Layout
 
                 {children}
 
-                {footer && <Footer {...footer} />}
+                <Footer {...footer} />
             </body>
         </html>
     );

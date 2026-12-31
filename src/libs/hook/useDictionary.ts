@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Locale, LocaleProps } from '@/libs/@types';
+import { Dictionary, Locale, LocaleProps } from '@/libs/@types';
 import { getDictionary } from '@/libs/utils';
 
 export const useDictionary = (lang?: LocaleProps) => {
-    const [dic, useDic] = useState<any>();
+    const [dic, useDic] = useState<Dictionary>();
 
     useEffect(() => {
         if (!lang) return;

@@ -1,14 +1,15 @@
-import { PageDataProps, PageDataReturnProps } from '@/libs/@types';
+import { PageDataProps } from '@/libs/@types';
 
 import { NotFoundIndexProps } from '@/components/pages/NotFoundIndex';
-import { LayoutProps } from '@/components/layout/Layout';
 
-export const NotFoundData = async ({
-    className,
-}: PageDataProps<Pick<LayoutProps, 'className'>>): PageDataReturnProps<NotFoundIndexProps> => {
+export const NotFoundData = ({ locale, dic }: PageDataProps): NotFoundIndexProps => {
     return {
         entries: {
-            layout: { className },
+            heading: dic?.notFound?.title,
+            button: {
+                href: locale ? `/${locale}` : '/',
+                children: dic?.notFound?.button,
+            },
         },
     };
 };

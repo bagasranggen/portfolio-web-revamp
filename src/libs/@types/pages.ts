@@ -1,5 +1,5 @@
 import { ObjectProps } from './common';
-import { LocaleProps } from './lang';
+import { Dictionary, LocaleProps } from './lang';
 
 export type PageProps = Record<'params' | 'searchParams', Promise<ObjectProps<string | string[] | undefined>>>;
 
@@ -9,8 +9,9 @@ export type PageIndexProps<TypeHandle = unknown, Props = unknown> = {
 };
 
 export type PageDataProps = {
-    lang?: LocaleProps;
+    locale?: LocaleProps;
     uri?: string;
+    dic?: Dictionary;
 };
 
 export type PageDataReturnProps<Props> = Promise<

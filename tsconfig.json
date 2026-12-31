@@ -27,7 +27,7 @@
         "./src/*"
       ],
       "@storybook/*": [
-        ".storybook/*"
+        "./.storybook/*"
       ]
     }
   },

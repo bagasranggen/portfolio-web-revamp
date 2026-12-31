@@ -1,9 +1,8 @@
-import { SocialProps } from '@/components/common/List';
-
-import { NavigationDialogItemProps, NavigationProps } from '@/components/layout/Navigation';
-import { createPicsumImage } from '@/libs/factory';
 import { LocaleProps } from '@/libs/@types';
-import { LOCALES_HANDLES } from '@/libs/mock/lang';
+import { LOCALES_HANDLES } from '@/libs/constants/lang';
+
+import { SocialProps } from '@/components/common/List';
+import { NavigationDialogItemProps } from '@/components/layout/Navigation';
 
 const IS_MULTI_LANGUAGE = process.env.NEXT_PUBLIC_FF_MULTI_LANGUAGE === '1';
 
@@ -58,7 +57,3 @@ export const LIST_NAVIGATION: Partial<Record<LocaleProps, NavigationDialogItemPr
         },
     ],
 };
-
-export const LIST_MEDIA: NavigationProps['media'] = [
-    createPicsumImage({ id: 88, width: 500, height: 667, media: 576 }),
-];

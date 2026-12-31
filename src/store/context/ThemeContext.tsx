@@ -2,7 +2,7 @@
 
 import React, { createContext, PropsWithChildren, useEffect, useState } from 'react';
 
-import { THEMES_ATTRIBUTE_KEY, THEMES_COOKIE_KEY, THEMES_HANDLES } from '@/libs/mock';
+import { THEMES_ATTRIBUTE_KEY, THEMES_COOKIE_KEY, THEMES_HANDLES } from '@/libs/constants';
 import { ThemesProps } from '@/libs/@types';
 
 import Cookies from 'js-cookie';

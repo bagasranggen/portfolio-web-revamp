@@ -15,7 +15,7 @@ export type AboutIndexProps = PageIndexProps<
     'aboutIndex',
     {
         banner?: Pick<TextProps, 'title' | 'children' | 'description'>;
-        profile: AboutProfileProps;
+        profile?: AboutProfileProps;
         careers?: AboutCareerProps['items'];
     }
 >;
