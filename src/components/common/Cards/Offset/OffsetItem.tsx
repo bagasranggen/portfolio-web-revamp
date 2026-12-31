@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Ref, useEffect, useRef, useState } from 'react';
+import React, { Ref, useEffect, useMemo, useRef } from 'react';
 
 import { useMeasure } from 'react-use';
 
@@ -33,7 +33,15 @@ const OffsetItem = ({
     const cardItemRef = useRef(null);
     const [containerRef, { width: containerWidth, height: containerHeight }] = useMeasure();
 
-    const [cardDifference, setCardDifference] = useState<number>(0);
+    const cardDifference = useMemo(() => {
+        let data = 0;
+
+        if (cardTallestHeight && containerHeight > 0) {
+            data = containerHeight - cardTallestHeight;
+        }
+
+        return data;
+    }, [cardTallestHeight, containerHeight]);
 
     let style: React.CSSProperties | undefined = {};
 
@@ -44,25 +52,21 @@ const OffsetItem = ({
     }
 
     useEffect(() => {
-        if (!cardTallestHeight) return;
-        if (containerHeight === 0) return;
-
-        const heightDifference = containerHeight - cardTallestHeight;
-
-        setCardDifference(heightDifference);
-    }, [cardTallestHeight, containerHeight]);
-
-    useEffect(() => {
         const card: Element | null = cardItemRef?.current;
 
         if (!card) return;
         if (cardDifference === 0) return;
 
         const sibling: HTMLElement = (card as Element).nextSibling as HTMLElement;
+        const parent = (card as Element).parentElement as HTMLElement;
 
-        if (!sibling) return;
+        if (!sibling) {
+            parent.style.marginBottom = `${cardDifference}px`;
+        }
 
-        sibling.style.setProperty('--card-offset-height-difference', `${cardDifference}px`);
+        if (sibling) {
+            sibling.style.setProperty('--card-offset-height-difference', `${cardDifference}px`);
+        }
     }, [cardDifference]);
 
     return (

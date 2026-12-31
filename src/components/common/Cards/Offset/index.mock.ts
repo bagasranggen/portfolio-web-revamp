@@ -28,7 +28,7 @@ export const CARDS_OFFSET: OffsetProps['items'] = createArrayFromNumber(3).map((
         count: `0${i + 1}`,
         title: faker.book.title(),
         description,
-        media: [createPictureImage({ item: createPicsumImage({ id: 88, width: 1800, height: 1350 }) })],
+        media: [createPictureImage({ item: createPicsumImage({ id: 88 + i, width: 1800, height: 1350 }) })],
         link: {
             href: `/portfolio/${i + 1}`,
         },

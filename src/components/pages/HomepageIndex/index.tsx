@@ -30,7 +30,7 @@ const HomepageIndex = ({ entries }: HomepageIndexProps): React.ReactElement => {
                         items={entries.portfolios}
                     />
 
-                    <Container className="mt-18 text-center">
+                    <Container className="mt-18 text-center relative z-20">
                         <Button.Block
                             as="anchor"
                             href="/works">
